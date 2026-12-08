@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TodoListApp.Models;
+using ToDoList.Models;
 
-namespace TodoListApp.Data;
+namespace TodoList.Data;
 
 public class AppDbContext : DbContext
 {

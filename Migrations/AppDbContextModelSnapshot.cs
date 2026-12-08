@@ -3,7 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using TodoListApp.Data;
+using TodoList.Data;
 
 #nullable disable
 
@@ -17,7 +17,7 @@ namespace ToDoList.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("TodoListApp.Models.TodoTask", b =>
+            modelBuilder.Entity("ToDoList.Models.TodoTask", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

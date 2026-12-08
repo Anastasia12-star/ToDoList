@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TodoListApp.Models;
+namespace ToDoList.Models;
 
 public class TodoTask
 {
