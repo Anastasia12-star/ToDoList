@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ToDoList.Controls; 
-using ToDoList.Models;
 using TodoList.Data;
+using ToDoList.Controls;
+using ToDoList.Models;
 
-namespace ToDoList; 
+namespace ToDoList;
 
 public partial class MainForm : Form
 {
@@ -14,6 +14,16 @@ public partial class MainForm : Form
         InitializeComponent();
         _dbContext = new AppDbContext();
         _dbContext.Database.EnsureCreated();
+        btnAdd.Click += async (s, e) =>
+        {
+            using var form = new Forms.TaskEditForm();
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                _dbContext.Tasks.Add(form.TaskItem);
+                await _dbContext.SaveChangesAsync();
+                await LoadTasksAsync();
+            }
+        };
 
         Load += async (s, e) => await LoadTasksAsync();
         flowTasksPanel.SizeChanged += (s, e) => ResizeCards();
@@ -37,6 +47,31 @@ public partial class MainForm : Form
             card.OnStatusChanged += async (s, updatedTask) =>
             {
                 await _dbContext.SaveChangesAsync();
+            };
+            card.OnEditRequested += async (s, taskToEdit) =>
+            {
+                using var form = new Forms.TaskEditForm(taskToEdit);
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    await _dbContext.SaveChangesAsync();
+                    await LoadTasksAsync();
+                }
+            };
+
+            card.OnDeleteRequested += async (s, taskToDelete) =>
+            {
+                var confirm = MessageBox.Show(
+                    $"Удалить задачу «{taskToDelete.Title}»?",
+                    "Подтверждение",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    _dbContext.Tasks.Remove(taskToDelete);
+                    await _dbContext.SaveChangesAsync();
+                    await LoadTasksAsync();
+                }
             };
 
             flowTasksPanel.Controls.Add(card);
